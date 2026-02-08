@@ -11,6 +11,7 @@ export class FPipe implements PipeTransform {
     if(!arr|| !searchval) {
       return arr
     }
+    searchval=searchval.toLowerCase();
     return arr.filter(p=>{
       return p[selected as keyof istring]?.toLowerCase().includes(searchval);
     })
