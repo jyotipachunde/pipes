@@ -1,0 +1,72 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced. * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- //<div class="container">
+  <div class="row">
+    <div class="col-md-10 col-offset-2">
+      <app-tdform></app-tdform>
+    </div>
+  </div>
+</div> -->
+
+<p>{{title1 | s:3}}</p>
+<p>{{title1}}</p>
+
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+
+      <p class="alert alert-info">selected :{{selected}}</p>
+       
+      <form #f="ngForm">
+         <div class="form-group">
+       <label for="select">select column</label>
+        <select [(ngModel)]="selected"
+        name="column"
+        id="" class="from-control mb-3 w-100">
+          <option value="name">name</option>
+          <option value="lname">lname</option>
+        </select>
+        </div>
+        <div class="form-group w-100">
+       <label for="user input">enter required {{selected}}</label> 
+        <input [(ngModel)]="searchval" name="searchval" type="text" class="from-control mr-5 w-100">
+      </div>
+
+
+
+      </form>
+     
+       
+
+
+
+    <table class=" table table-bordered">
+
+      <thead>
+        <tr>
+          <td>names</td>
+          <td>lname</td>
+        </tr>
+      </thead>
+
+
+      <tbody>
+        <tr *ngFor="let name of arr | f: searchval:selected">
+          <td>{{name.name }}</td>
+          <td>{{name.lname}}</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+</div>
+</div>
